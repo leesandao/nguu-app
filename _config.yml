@@ -1,0 +1,14 @@
+# The NGUU site (GitHub Pages of leesandao/nguu-app): the home page, privacy policy, support and the user guides.
+title: NGUU
+description: 远程控制你的 Mac 和 Windows 电脑 · Remote control for your Mac and Windows PC
+theme: jekyll-theme-primer
+markdown: kramdown
+kramdown:
+  input: GFM
+  auto_ids: true
+plugins:
+  - jekyll-relative-links
+relative_links:
+  enabled: true
+exclude:
+  - README.md
