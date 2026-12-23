@@ -16,7 +16,7 @@ title: NGUU Viewer 使用指南 / Viewer Guide
 | **Host address** | 一般不用填：留空就用 profile 里的地址 | Host 窗口的 **Network (built-in VPN)** 区（Windows 版叫 Network）› **Public address** | `203.0.113.25` 或 `home.example.com` |
 | **UDP port** | 一般不用填：留空就用 profile 里的端口 | Host 窗口的 **Network (built-in VPN)** 区 › **UDP port**（默认 51821）；路由器把别的外部端口转发过来时，用那个外部端口 | `51821` |
 | **Name**（1.4.0 起） | 可选：Host 列表和窗口标题里显示的名字；留空就用地址 | 自己起 | `Office Mac` |
-| **Jumphost**（跳板机，1.4.0 起） | 可选：经 NGUU Jump 也能连到这台 Host 时；直连地址总是先试，连不上才用它 | 跳板机的地址，和它配置里给这台 Host 的 `vpnPort` | `198.51.100.4`、`51831` |
+| **Jumphost**（跳板机，1.4.0 起） | 可选：这台 Host 也连着 NGUU Jump 时；直连地址总是先试，连不上才用它 | 跳板机的地址，和它给这台 Host 的端口（`nguu-jump --add-host` 打印的 Address） | `198.51.100.4`、`51831` |
 | **4 位 PIN**（1.3.0 起） | 第一次保存时设定；之后每次打开 Viewer 时输入，或者用 Touch ID / 面容 ID | 自己选 | — |
 | 远端 Mac 的登录密码 | 只在远端 Mac 锁屏时；勾选记住后，以后锁屏时自动发送（1.4.0 起） | 远端 Mac 上当前登录用户的密码 | — |
 | 远端文件夹路径 | 可选，从远端下载文件时 | 远端 Mac 上的路径 | `~/Documents` |
@@ -28,9 +28,9 @@ title: NGUU Viewer 使用指南 / Viewer Guide
 
 每台控制设备（每台 Mac、每台 iPhone / iPad）都要有自己的 profile。
 
-1. 在被控 Mac 上打开 NGUU Host 窗口，在 **Viewers** 区点 **Add Viewer…**。Windows 版 Host 在它的浏览器窗口里，操作一样，只是地址一栏叫 **Address viewers connect to**。
+1. 在被控 Mac 上打开 NGUU Host 窗口，在 **Viewers** 区点 **Add Viewer…**。Windows 版 Host 在它的浏览器窗口里，操作一样，只是地址一栏叫 **This PC's public address**。
 2. **Name**：给这台控制设备起个名字，例如 `office-mac`、`my-iphone`，只用来在 Host 窗口里区分设备。
-3. **This Mac's public address**：已经填好 Host 检测到的公网 IP，或者你保存的 DDNS 域名；路由器转发的是别的外部端口时，后面带着 `:端口`。一般不用改，它会作为 Viewer 的默认地址存进 profile。Host 设置了经跳板机连接时，这一栏叫 **The jumphost's address**，填 `跳板机地址:vpnPort`。
+3. **This Mac's public address**：已经填好 Host 检测到的公网 IP，或者你保存的 DDNS 域名；路由器转发的是别的外部端口时，后面带着 `:端口`。一般不用改，它会作为 Viewer 的默认地址存进 profile。Host 设置了 NGUU Jump 时，profile 里还会写上跳板机的地址；这台 Host 只能经跳板机连接时，这一栏留空，profile 里就只有跳板机。
 4. 点 **Create Profile**，再点 **Copy Profile**。（Host 的 profile 窗口会提示在 Viewer 里填地址和端口：留空也行，用的就是 profile 里的。）
 5. 用 AirDrop 或 U 盘把这段文本交给控制设备，用完删除副本。**不要用邮件或聊天软件发送**：profile 里有这台设备的私钥和访问令牌，拿到它的人就能连上你的 Mac。
 
@@ -44,8 +44,8 @@ title: NGUU Viewer 使用指南 / Viewer Guide
 | **VPN profile:** | 粘贴整段 profile（以 `nguu-vpn:` 开头）。前后多出的空格和换行没关系 | 必须填 |
 | **Host address:** | Host 的公网 IP 或 DDNS 域名。**只填地址**：不要带 `:端口`，也不要带 `http://` | 用 profile 里的地址（profile 里的地址就是跳板机时，只走跳板机，不会试两次） |
 | **UDP port:** | 1 到 65535 之间的数字：路由器对外转发的 UDP 端口 | 用 profile 里的端口 |
-| **Jumphost:** | 可选（1.4.0 起）：转发到这台 Host 的 NGUU Jump 的地址，规则和 Host address 一样 | 不经跳板机 |
-| **Jumphost UDP port:** | 跳板机配置里给这台 Host 的 `vpnPort` | 填了 Jumphost 就必须填 |
+| **Jumphost:** | 可选（1.4.0 起）：这台 Host 连着的 NGUU Jump 的地址，规则和 Host address 一样 | 不经跳板机 |
+| **Jumphost UDP port:** | 跳板机给这台 Host 的端口（`--add-host` 打印的 Address 里的端口） | 填了 Jumphost 就必须填 |
 
 直连地址和跳板机都填了时，Viewer 总是先试直连（约 5 秒），连不上才走跳板机，之后两者轮流试；每次 Reconnect 都重新先试直连。窗口标题写着这次走的是哪一条（`direct,` 或 `via the jumphost`；只填了一个地址时只显示这个地址）。
 
@@ -68,7 +68,7 @@ title: NGUU Viewer 使用指南 / Viewer Guide
 | 路由器把另一个外部端口（例如 40000）转发到 Host | 不变 | 40000（Host 设置指引第 5 步 **Router** 里写着；在 Host 的 Public address 里设置了这个端口之后生成的 profile 已经包含它） |
 | 控制端和 Host 在同一个局域网 | 可以填 Host 的局域网地址，例如 `192.168.1.20`（Host 窗口 **Network (built-in VPN)** 区的 **Interface** 里写着，例如“Ethernet (en0) — 192.168.1.20”；Windows 版叫 Adapter）。家里的路由器不支持从内网访问自己的公网 IP 时，必须这样填 | Host 的 UDP port（默认 51821），不是路由器的外部端口 |
 | 经 Tailscale 等你自己的 VPN | Host 的 Tailscale 地址（100.x.y.z）。Host 窗口的 Interface 要选 **All interfaces**（Windows 版：Adapter 选 All adapters） | Host 的 UDP port |
-| 经跳板机（NGUU Jump） | 1.4.0 起：Host address 填直连地址（或留空用 profile 里的），跳板机填在 **Jumphost:**。只能经跳板机时，把跳板机的地址填在 Host address、**Jumphost:** 留空；Host 设置了经跳板机时，profile 里的地址就是跳板机，都留空即可 | 跳板机配置里给这台 Host 的 `vpnPort` 填在 **Jumphost UDP port:**（只能经跳板机时填在 UDP port） |
+| 经跳板机（NGUU Jump） | 1.4.0 起：Host address 填直连地址（或留空用 profile 里的），跳板机填在 **Jumphost:**。只能经跳板机时，把跳板机的地址填在 Host address、**Jumphost:** 留空；profile 里只有跳板机时，都留空即可 | 跳板机给这台 Host 的端口填在 **Jumphost UDP port:**（只能经跳板机时填在 UDP port） |
 
 ### 其他要输入的地方
 
@@ -114,7 +114,7 @@ App 的 **Add a Host** 页面（以后在 Host 列表里点 ⓘ 打开的设置�
 | `Enter the port in the UDP port field, not after the address.` | 地址框里带了 `:端口`，或者带了 `http://` | 地址框只留 IP 或域名，端口填到 UDP port |
 | `<地址> isn't an IP address or host name.` | 地址里有空格、`/` 之类的字符 | 只填 IP 或域名 |
 | `Enter a UDP port between 1 and 65535.` | 端口不是 1–65535 之间的数字 | 填 Host 窗口里的端口，默认 51821 |
-| `Enter the jumphost's UDP port (1–65535).` | 填了跳板机地址，没填它的端口 | 填跳板机配置里给这台 Host 的 `vpnPort` |
+| `Enter the jumphost's UDP port (1–65535).` | 填了跳板机地址，没填它的端口 | 填跳板机给这台 Host 的端口 |
 | `Enter an address for the jumphost, or leave its UDP port empty.` | 只填了跳板机端口 | 补上跳板机地址，或者把端口清空 |
 | `The VPN couldn't reach the host (tried …)` | 地址或端口不对、Host 睡眠或没有运行、路由器没有转发，或者 profile 已在 Host 上删除 | 见[使用指南](user-guide.md)第 13 节。Host 窗口的 Viewers 区会列出被拒绝的连接和原因 |
 | `The host's address … couldn't be resolved` | DDNS 域名解析不了 | 检查域名，或者改填公网 IP |
@@ -158,7 +158,7 @@ This guide covers only the controlling side (NGUU Viewer): what to enter to conn
 | **Host address** | Usually not needed: left empty, the profile's address is used | Host window › **Network (built-in VPN)** (on Windows: Network) › **Public address** | `203.0.113.25` or `home.example.com` |
 | **UDP port** | Usually not needed: left empty, the profile's port is used | Host window › **Network (built-in VPN)** › **UDP port** (default 51821); if the router forwards another outside port, that outside port | `51821` |
 | **Name** (1.4.0 and later) | Optional: what the host list and the window title call the host; empty, its address | Your choice | `Office Mac` |
-| **Jumphost** (1.4.0 and later) | Optional: when the host can also be reached through NGUU Jump. The direct address is always tried first; this one only when that doesn't answer | The jumphost's address, and the `vpnPort` its configuration gives this host | `198.51.100.4`, `51831` |
+| **Jumphost** (1.4.0 and later) | Optional: when the host is also connected to NGUU Jump. The direct address is always tried first; this one only when that doesn't answer | The jumphost's address, and the port it gives this host (the Address `nguu-jump --add-host` printed) | `198.51.100.4`, `51831` |
 | **A 4-digit PIN** (1.3.0 and later) | Chosen the first time you save; then each time you open the viewer, or Touch ID / Face ID instead | Your choice | — |
 | The remote Mac's login password | Only while the remote Mac is locked; once remembered, it's sent by itself at the next lock (1.4.0) | The password of the user logged in on the remote Mac | — |
 | A remote folder path | Optional, when downloading from the remote Mac | A path on the remote Mac | `~/Documents` |
@@ -170,9 +170,9 @@ This guide covers only the controlling side (NGUU Viewer): what to enter to conn
 
 Each controlling device (each Mac, each iPhone or iPad) needs its own profile.
 
-1. On the Mac you want to control, open the NGUU Host window and click **Add Viewer…** under **Viewers**. On the Windows host it's in the host's browser window and works the same way, except that the address field is called **Address viewers connect to**.
+1. On the Mac you want to control, open the NGUU Host window and click **Add Viewer…** under **Viewers**. On the Windows host it's in the host's browser window and works the same way, except that the address field is called **This PC's public address**.
 2. **Name**: a name for the controlling device, such as `office-mac` or `my-iphone`. It only tells devices apart in the host window.
-3. **This Mac's public address**: already filled in with the public IP the host detected, or the DDNS name you saved; if the router forwards another outside port, it ends in `:port`. Usually leave it as it is: it goes into the profile as the viewer's default address. When the host is set up for a jumphost, this field is **The jumphost's address**: enter `jumphost address:vpnPort`.
+3. **This Mac's public address**: already filled in with the public IP the host detected, or the DDNS name you saved; if the router forwards another outside port, it ends in `:port`. Usually leave it as it is: it goes into the profile as the viewer's default address. With NGUU Jump set on the host, the profile names the jump too; for a host reached only through the jump, leave this field empty, and the profile names only the jump.
 4. Click **Create Profile**, then **Copy Profile**. (The host's profile window says to enter the address and port in the viewer: leaving them empty works too, and uses the profile's.)
 5. Get the text to the controlling device with AirDrop or a USB stick, then delete the copies. **Don't send it by email or chat**: the profile holds the device's private key and the access token, and anyone who has it can connect to your Mac.
 
@@ -186,8 +186,8 @@ The first time you open NGUU Viewer, the **Connect to NGUU Host** dialog appears
 | **VPN profile:** | Paste the whole profile (it starts with `nguu-vpn:`). Extra spaces and line breaks around it don't matter | Required |
 | **Host address:** | The host's public IP or DDNS name. **The address only**: no `:port` and no `http://` | The profile's address (when that is the jumphost, only the jumphost is used, not tried twice) |
 | **UDP port:** | A number from 1 to 65535: the UDP port the router forwards | The profile's port |
-| **Jumphost:** | Optional (1.4.0 and later): the address of an NGUU Jump that forwards to this host, with the same rules as Host address | No jumphost |
-| **Jumphost UDP port:** | The `vpnPort` the jumphost's configuration gives this host | Required with a Jumphost |
+| **Jumphost:** | Optional (1.4.0 and later): the address of the NGUU Jump this host is connected to, with the same rules as Host address | No jumphost |
+| **Jumphost UDP port:** | The port the jump gives this host (in the Address `--add-host` printed) | Required with a Jumphost |
 
 With both a direct address and a jumphost, the viewer always tries the direct one first (about 5 seconds), then the jumphost, then the two by turns; each Reconnect starts with the direct one again. The window's title says which way it went (`direct,` or `via the jumphost`; with only one address, just that address).
 
@@ -210,7 +210,7 @@ After you click **Connect**:
 | The router forwards another outside port (such as 40000) to the host | Unchanged | 40000 (shown in step 5, **Router**, of the host's Setup guide; profiles created after you set this port in the host's Public address already include it) |
 | The viewer and the host are on the same LAN | You can enter the host's LAN address, such as `192.168.1.20` (shown under **Interface** in the host window's **Network (built-in VPN)**, as in "Ethernet (en0) — 192.168.1.20"; on Windows it's Adapter). If the home router can't reach its own public IP from inside, you have to enter the LAN address | The host's UDP port (default 51821), not the router's outside port |
 | Through your own VPN, such as Tailscale | The host's Tailscale address (100.x.y.z). The host window's Interface must be **All interfaces** (on Windows: Adapter, All adapters) | The host's UDP port |
-| Through a jumphost (NGUU Jump) | From 1.4.0: the direct address in Host address (or empty for the profile's), the jumphost in **Jumphost:**. Reachable only through the jumphost: enter the jumphost's address in Host address and leave **Jumphost:** empty; when the host is set up for a jumphost, the profile's address is the jumphost, so leave both empty | The `vpnPort` for this host in the jumphost's configuration, in **Jumphost UDP port:** (reachable only through it: in UDP port) |
+| Through a jumphost (NGUU Jump) | From 1.4.0: the direct address in Host address (or empty for the profile's), the jumphost in **Jumphost:**. Reachable only through the jumphost: enter the jumphost's address in Host address and leave **Jumphost:** empty; when the profile names only the jump, leave both empty | The port the jump gives this host, in **Jumphost UDP port:** (reachable only through it: in UDP port) |
 
 ### Other things you may enter
 
@@ -256,7 +256,7 @@ Then tap **Connect**, and the first time, on **Choose a PIN**, type a 4-digit PI
 | `Enter the port in the UDP port field, not after the address.` | The address field has a `:port`, or an `http://` | Leave only the IP or name in the address field; put the port in UDP port |
 | `<address> isn't an IP address or host name.` | The address has a space, a `/` or a similar character | Enter only the IP or name |
 | `Enter a UDP port between 1 and 65535.` | The port isn't a number from 1 to 65535 | Enter the port shown in the host window (default 51821) |
-| `Enter the jumphost's UDP port (1–65535).` | A jumphost address without its port | Enter the `vpnPort` the jumphost's configuration gives this host |
+| `Enter the jumphost's UDP port (1–65535).` | A jumphost address without its port | Enter the port the jump gives this host |
 | `Enter an address for the jumphost, or leave its UDP port empty.` | Only the jumphost's port | Add the jumphost's address, or clear the port |
 | `The VPN couldn't reach the host (tried …)` | Wrong address or port; the host is asleep or not running; the router doesn't forward the port; or the profile was removed on the host | See section 13 of the [user guide](user-guide.md#nguu-user-guide). The host window lists refused attempts, with the reason, under Viewers |
 | `The host's address … couldn't be resolved` | The DDNS name doesn't resolve | Check the name, or enter the public IP instead |

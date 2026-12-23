@@ -17,7 +17,7 @@ title: NGUU 技术支持 / Support
 
 - **NGUU 需要什么？** 需要在被控的 Mac（macOS 14 及以上）或 Windows 电脑（64 位 Windows 10 / 11）上装 **NGUU Host**，[免费下载](index.md#下载)。iPhone 或 iPad 上的 NGUU 只能连接装了 NGUU Host 的电脑。
 - **要注册账号吗？要付费吗？** 都不用。
-- **在外面连不上家里的电脑？** 家里的路由器要把一个 UDP 端口转发到这台电脑，而且要有公网 IP，不能是运营商的共享 NAT。Host 窗口的设置指引会一步一步检查；详见使用指南的"路由器端口转发"和"连不上怎么办"两节。路由器转发不了的话，可以用 NGUU Jump 跳板机：装在一台 Viewer 能连到、它自己又能连到这台电脑的 Linux 机器上，例如一台有公网 IP、并经 Tailscale 之类能连回家里的服务器（家里的电脑不用主动连它）。详见使用指南的"跳板机"一节。
+- **在外面连不上家里的电脑？** 家里的路由器要把一个 UDP 端口转发到这台电脑，而且要有公网 IP，不能是运营商的共享 NAT。Host 窗口的设置指引会一步一步检查；详见使用指南的"路由器端口转发"和"连不上怎么办"两节。路由器转发不了的话，可以用 NGUU Jump 跳板机：装在一台有公网 IP 的 Linux 机器上（例如一台云服务器），家里的电脑主动连接它、并一直保持连接，Viewer 也连它，家里不需要公网 IP 和端口转发。详见使用指南的"跳板机"一节。
 - **换了手机？** 在 Host 窗口点 **Add Viewer…** 重新生成一个 profile，在新手机的 NGUU 里粘贴即可。旧设备的 profile 可以用 **Remove Viewer…** 删除。
 - **忘了 PIN？** 在锁屏上点 **Forgot PIN?**（Mac Viewer 里是 **Forgot PIN…**），清除这台设备上保存的 Host，然后重新粘贴 profile。原来的 profile 找不到了，就在 Host 窗口点 **Add Viewer…** 生成一个新的。
 
@@ -50,9 +50,9 @@ title: NGUU 技术支持 / Support
 - **Can't connect from outside your home?** The home router must forward a UDP port to the computer and have a
   public IP (not your provider's shared NAT). The host window's setup guide checks each step; see the user guide's
   sections on port forwarding and on a viewer that can't connect. If the router can't forward, use NGUU Jump: run it
-  on a Linux machine your viewers can reach and that can itself reach the computer, such as a server with a public
-  IP that reaches your home over Tailscale or the like (the computer never connects to it). See the user guide's
-  jumphost section.
+  on a Linux machine with a public IP (a cloud server, say); the computer at home connects to it and keeps that
+  connection open, and viewers connect to it too, so home needs no public IP and no port forward. See the user
+  guide's jumphost section.
 - **New phone?** In the host window, click **Add Viewer…** to make a new profile and paste it into NGUU on the new
   phone. **Remove Viewer…** removes the old device's profile.
 - **Forgot the PIN?** On the lock screen, tap **Forgot PIN?** (**Forgot PIN…** in the Mac viewer) to clear the hosts

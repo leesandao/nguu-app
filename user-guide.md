@@ -93,7 +93,7 @@ Host 自己无法确认端口转发是否生效：等第一个 Viewer 从互联�
    - **VPN profile**：粘贴 `nguu-vpn:…`。
    - **Host address**：Host 的公网 IP 或 DDNS，也就是 Host 窗口 Public address 里的地址，只填地址，不要带 `:端口`。留空就用 profile 里的地址。
    - **UDP port**：路由器对外的端口，默认 51821（路由器映射了别的外部端口时，填那个端口，Host 设置指引第 6 步里写着）。留空就用 profile 里的端口。
-   - **Name**（1.4.0 起，可选）：这台 Host 的名字；**Jumphost** 和 **Jumphost UDP port**（可选）：也能经 NGUU Jump 连到它时填跳板机，见第 11 节。
+   - **Name**（1.4.0 起，可选）：这台 Host 的名字；**Jumphost** 和 **Jumphost UDP port**（可选）：这台 Host 也连着 NGUU Jump 时填跳板机，见第 11 节。
 4. 点 **Connect**，接着出现 **Choose a PIN**（1.3.0 起）：输入两次自己选的 4 位数字 PIN；这台 Mac 能用 Touch ID 时可以勾选 **Also unlock with Touch ID**，然后点 **Save**。连上后，Host 设置指引的第 6 步变成 ✓（显示 Viewer 的名字和来源地址），步骤自动收起，摘要变成"Set up: …"。
 
 对话框（以及断开时的对话框）左下角的 **?** 按钮会打开本指南。
@@ -202,7 +202,7 @@ NGUU Host 也有 Windows 10 / 11 版，用法和 Mac 版一样：同样的内置
 **NGUU Viewer for iPhone（App）**：1.8.0 起在 App Store 上（1.0.0 到 1.7.0 只能经 TestFlight 内部测试安装）。和 Mac Viewer 一样通过内置 VPN 连接，在外网（5G、别处的 Wi-Fi）也能安全使用，不需要 iPhone 和被控端在同一个网络。适用于 iPhone 和 iPad（iOS 17 或以后）。
 1. **安装**：在 iPhone 或 iPad 上打开 [App Store 里的 NGUU](https://apps.apple.com/app/id6843910880)，点"获取"。新版本由 App Store 更新。以前经 TestFlight 装过的，直接从 App Store 安装就会替换掉 TestFlight 版，App 里保存的 Host 和 PIN 都保留。
 2. **Profile**：在 Host 窗口点 **Add Viewer…**，为这台 iPhone 单独生成一个 profile。不要和 Mac Viewer 共用同一个 profile：两台设备同时用同一个会互相顶掉。私下传到 iPhone，例如 AirDrop，或在登录同一 Apple ID 的 Mac 上拷贝、在 iPhone 上粘贴（通用剪贴板）。
-3. **连接**：打开 NGUU，在 **Add a Host** 页面点 **Paste**（粘贴）。地址和端口会按 profile 自动填好；也能经跳板机连到它时，在 **Jumphost (optional)** 里填跳板机的地址和端口（直连总是先试）。可以在 **Name** 里起个名字。然后点 **Connect**，第一次再在 **Choose a PIN** 页面输入两次 4 位 PIN（可以打开 **Also unlock with Face ID**）。保存的 Host 加密存在这台 iPhone 上，密钥只在这台设备的钥匙串里，不会进 iCloud，也不会随备份恢复到别的设备。打开 App 先显示 **NGUU is locked**：自动请求面容 ID，或者在数字键盘上输入 PIN，解锁后才连接；App 在后台满 15 分钟后回来，也要重新解锁（1.6.0 之前是 1 分钟；在后台时，App 切换器里显示的是锁的图标，不是远端画面）。1.4.0 起可以保存多台 Host：只有一台时解锁后直接连接，多台时显示 **Hosts** 列表，点一台连接（一次连一台），点 ⓘ 改它的设置，点 **+** 添加。正在连接时，或断开后（工具栏最右边的 ⏻），点 **Hosts** 回到列表；列表的 **Lock** 区可以开关 **Unlock with Face ID**（先输入 PIN 或用面容 ID）、**Change PIN…**、**Forget Saved Passwords**，**Forget All Saved Hosts** 会删除所有保存的 Host。锁屏卡片里打开 **Remember on this iPhone (unlocks by itself next time)** 可以记住远端 Mac 的密码，以后锁屏时 App 在前台就自动用它解锁，没能解锁时才显示密码框；你自己在 App 里锁上时不会自动解锁（切到别的 App 再回来也一样），点 **Unlock** 才用保存的密码。PIN 的规则（输错 5 次后等待、10 次清除，**Forgot PIN?**）和 Mac 一样，见第 6 节。1.3.0 之前保存的连接：第一次打开时点 **Keep It**（用面容 ID 或 iPhone 密码确认）或 **Set Up Again**。
+3. **连接**：打开 NGUU，在 **Add a Host** 页面点 **Paste**（粘贴）。地址和端口会按 profile 自动填好；这台 Host 也连着跳板机时，在 **Jumphost (optional)** 里填跳板机的地址和端口（直连总是先试）。可以在 **Name** 里起个名字。然后点 **Connect**，第一次再在 **Choose a PIN** 页面输入两次 4 位 PIN（可以打开 **Also unlock with Face ID**）。保存的 Host 加密存在这台 iPhone 上，密钥只在这台设备的钥匙串里，不会进 iCloud，也不会随备份恢复到别的设备。打开 App 先显示 **NGUU is locked**：自动请求面容 ID，或者在数字键盘上输入 PIN，解锁后才连接；App 在后台满 15 分钟后回来，也要重新解锁（1.6.0 之前是 1 分钟；在后台时，App 切换器里显示的是锁的图标，不是远端画面）。1.4.0 起可以保存多台 Host：只有一台时解锁后直接连接，多台时显示 **Hosts** 列表，点一台连接（一次连一台），点 ⓘ 改它的设置，点 **+** 添加。正在连接时，或断开后（工具栏最右边的 ⏻），点 **Hosts** 回到列表；列表的 **Lock** 区可以开关 **Unlock with Face ID**（先输入 PIN 或用面容 ID）、**Change PIN…**、**Forget Saved Passwords**，**Forget All Saved Hosts** 会删除所有保存的 Host。锁屏卡片里打开 **Remember on this iPhone (unlocks by itself next time)** 可以记住远端 Mac 的密码，以后锁屏时 App 在前台就自动用它解锁，没能解锁时才显示密码框；你自己在 App 里锁上时不会自动解锁（切到别的 App 再回来也一样），点 **Unlock** 才用保存的密码。PIN 的规则（输错 5 次后等待、10 次清除，**Forgot PIN?**）和 Mac 一样，见第 6 节。1.3.0 之前保存的连接：第一次打开时点 **Keep It**（用面容 ID 或 iPhone 密码确认）或 **Set Up Again**。
 4. 第一次连接局域网里的 Host 时，iOS 可能询问 NGUU 是否可以查找本地网络上的设备，请允许。
 5. **画面（1.1.0 起）**：默认铺满整个屏幕（工具栏的 **Fill**）：远端桌面的整个高度占满屏幕高度，竖着拿 iPhone 时不再上下留黑边，桌面左右超出屏幕的部分用两指左右滑动查看（松手后会顺势再滑一段；手指按一下就停，这一下不会点到 Mac）。
    - 触控板模式下把指针移到屏幕边缘，画面也会跟过去。
@@ -229,28 +229,33 @@ NGUU Host 也有 Windows 10 / 11 版，用法和 Mac 版一样：同样的内置
 
 **限制**：Safari 用不了 NGUU 的内置 VPN。Host 的 Interface 选的是某块网卡时，网页只在那块网卡的地址上提供，iPhone 必须连在那块网卡所在的网络。选 **All interfaces** 时，iPhone 也可以经自己的 VPN（例如 Tailscale）访问。
 
-## 11. 跳板机（NGUU Jump，0.8.0 起）
+## 11. 跳板机（NGUU Jump，0.8.0 起；1.9.0 起被控端主动连接跳板机）
 
-被控端不能直接从外网访问时（没有公网地址、路由器不能给它做端口转发，或它所在的网络不能上网），可以在一台控制端能访问、并且它自己能访问到被控端的机器上运行 NGUU Jump，由它转发。被控端不会主动连接跳板机，只要跳板机能访问到它（例如在同一个局域网里）。
+被控端不能直接从外网访问时（没有公网地址、路由器不能给它做端口转发，或所在网络不允许外面连进来），在一台被控端和控制端都能访问到的 Linux 机器上运行 NGUU Jump（例如有公网 IP 的云服务器，或做了端口转发的家里服务器）。**被控端主动连接跳板机**并一直保持这个连接；Viewer 连接跳板机上同一个地址，跳板机把 Viewer 的 VPN 数据包转给被控端、再把回包转回来。被控端只要能上网，不需要公网 IP，也不需要端口转发。
 
-- NGUU Jump 运行在 64 位 Linux 上（x86-64 或 ARM64，例如 64 位系统的树莓派；发布页的 `NGUU-Jump-<版本>-Linux-x64.tar.gz` / `-Linux-arm64.tar.gz`），不需要安装，用一个配置文件设置；它不共享自己的屏幕。1.7.0 起不再提供 macOS 和 Windows 版（最后一版是 1.6.0）：已经装着的还能用，但不会再更新。
-- 从 macOS 或 Windows 上的跳板机换到 Linux 上时 `nguu-jump.json` 可以拷过去，但设了 `"listen"` 的要改成新机器的地址，`"target"` 用了 `.local` 名称或只有 Windows 认得的电脑名的要改成 IP 地址（Linux 上不解析这些名称），然后 `--check` 看一遍；旧机器上的开机自动运行要删掉：macOS 上 `launchctl unload ~/Library/LaunchAgents/com.nguu.jump.plist` 再删掉这个文件，Windows 上以管理员身份运行 1.6.0 压缩包里的 `uninstall-task.cmd`。路由器上 `vpnPort` 的端口转发改到新机器（下面第 3 步）；跳板机的地址变了的话，每台被控端的 **Public address** 和每个 Viewer 里的跳板机地址也要改（第 4 步）。
-- Mac Viewer 的连接（内置 VPN）经跳板机**原样转发**：加密在 Viewer 和 Host 之间端到端进行，跳板机没有任何密钥，看不到也改不了画面、按键和密码。
-- iPhone / iPad 网页版也可以经跳板机访问（可选）：跳板机转发网页，并让视频经它的一个 UDP 端口转发。网页和不经跳板机时一样是普通 HTTP 加令牌、不走 VPN，这条路上跳板机能看到令牌，所以只用可信的跳板机、只在可信网络中使用；默认只允许局域网和跳板机本机打开（跳板机在 Tailscale 上时还有 Tailscale；见 `webAllowFrom`）。
+```
+NGUU Host ──主动连接并保持──> 跳板机 UDP 端口（每台被控端一个） <──VPN（端到端加密）── NGUU Viewer / iPhone App
+```
+
+- NGUU Jump 1.7.0 起只有 64 位 Linux 版（发布页的 `NGUU-Jump-<版本>-Linux-<x64|arm64>.tar.gz`），开机自动运行用 systemd（247 或以后）。被控端要 NGUU Host 1.9.0 或以后（Mac 和 Windows 都可以）。
+- 加密在 Viewer 和被控端之间端到端进行，跳板机没有任何 WireGuard 密钥，看不到也改不了画面、按键和密码。
+- 每台被控端在跳板机上有自己的 UDP 端口和**密钥**（`nj1-…`）。密钥只用来让这台被控端登记到它的端口上，别人拿不到这个端口；它和 VPN 的密钥无关。
+- 只转发内置 VPN（Mac Viewer、iPhone App）。iPhone / iPad 的 Safari 网页 1.9.0 起不再经过跳板机，请用 iPhone App。
 
 设置：
 
-1. 把对应架构的压缩包（x64：一般的 PC 和服务器；arm64：64 位系统的树莓派等）解压到跳板机上的一个文件夹（`nguu-jump.service` 用的是 `/opt/nguu-jump`：`sudo mkdir -p /opt/nguu-jump && sudo tar -xzf NGUU-Jump-<版本>-Linux-<x64 或 arm64>.tar.gz -C /opt/nguu-jump --strip-components=1`），然后 `cd /opt/nguu-jump && sudo cp nguu-jump.example.json nguu-jump.json`，再编辑 `nguu-jump.json`（例如 `sudo nano nguu-jump.json`）：每台被控端一项，`"target"` 填跳板机访问它用的地址（局域网 IP），`"vpnPort"` 填跳板机上给它用的 UDP 端口（每台不同）；要用 iPhone 网页再加 `"webPort"`（TCP）和 `"mediaPort"`（UDP）。
-2. `./nguu-jump --check` 检查配置、显示每项转发，并测试能否访问各被控端的网页端口；然后运行 `./nguu-jump`。开机自动运行用压缩包里的 systemd 模板 `nguu-jump.service`，步骤见压缩包里的 README.txt。
-3. 如果 Mac Viewer 从外网连入，在跳板机所在网络的路由器上把每个 `vpnPort`（UDP）转发到跳板机。跳板机本身开着防火墙（ufw、firewalld 等）时，也要放行这些端口（例如 `sudo ufw allow 51831/udp`；用 iPhone 网页时还有 `webPort`（TCP）和 `mediaPort`（UDP））。iPhone 网页的端口（`webPort`、`mediaPort`）一般不要开放到外网：默认只有局域网（和 Tailscale）和跳板机本机能打开。跳板机有多个地址时，在配置里用 `"listen"` 指定 Viewer 连接的那个地址。
-4. 每台被控端的 NGUU Host：**Network** 中选择跳板机能访问到的网卡（或 All），**Public address** 填"跳板机地址:vpnPort"（例如 `203.0.113.7:51831`），勾选 **Viewers come through a jumphost (NGUU Jump)**（这样 Host 不会再提示这个地址不是本机的公网 IP，设置指引也不会要求本机的路由器转发端口），保存后再 **Add Viewer…**，新的 profile 就指向跳板机。已经在用的 Viewer 不用换 profile：在 Viewer 里这台 Host 的设置中填跳板机即可（见下）。
+1. 把对应架构的压缩包（x64：一般的 PC 和服务器；arm64：64 位系统的树莓派等）解压到 `/opt/nguu-jump`：`sudo mkdir -p /opt/nguu-jump && sudo tar -xzf NGUU-Jump-<版本>-Linux-<x64 或 arm64>.tar.gz -C /opt/nguu-jump --strip-components=1`。
+2. 每台被控端添加一次：`sudo /opt/nguu-jump/nguu-jump --add-host "Mac mini"`。它从 51831 起选一个空闲的 UDP 端口（或用 `--port` 指定）、生成这台被控端的密钥、写进 `/opt/nguu-jump/nguu-jump.json`（新文件只有 root 能读），并打印要在被控端填的 **Address**（`<这台机器的地址>:51831`）和 **Key**。忘了可以用 `--show-key "Mac mini"` 再看。
+3. 让每台被控端的端口（UDP）能从外网访问到跳板机：跳板机的防火墙（例如 `sudo ufw allow 51831/udp`）、云服务器的安全组，跳板机在路由器后面时还有路由器的端口转发。
+4. 开机自动运行：`sudo cp /opt/nguu-jump/nguu-jump.service /etc/systemd/system/ && sudo systemctl enable --now nguu-jump`。以后添加了被控端或改了配置：`sudo systemctl restart nguu-jump`；看日志：`journalctl -u nguu-jump -f`。
+5. 每台被控端的 NGUU Host 窗口里，在 **NGUU Jump** 一栏填 Address（地址换成跳板机的公网 IP 或域名）和 **Jump key**，点 **Save**。几秒后下面一行显示 **Connected to …**，设置指引第 3 步变成"viewers connect through NGUU Jump"，第 5 步（路由器）显示不需要。Windows Host 的窗口里一样；命令行：`--set-network --vpn-jump <地址:端口> --vpn-jump-key <密钥>`。
+6. **Add Viewer…**：被控端没有填自己的 **Public address** 时，新的 profile 里只有跳板机的地址，Viewer 粘贴 profile 就能连。已经在用的 Viewer 不用换 profile：把这台 Host 的 **Host address** / **UDP port** 改成跳板机的地址和端口。
 
-**直连和跳板机都设置（1.4.0 起）**：Host 既能直连、又能经跳板机连接时（例如在家直连，路由器或网络不通时再经跳板机），在 Viewer 里这台 Host 的设置中 **Host address** / **UDP port** 填直连地址，**Jumphost** / **Jumphost UDP port**（iPhone App：**Jumphost (optional)**）填跳板机的地址和它给这台 Host 的 `vpnPort`。Viewer 总是先试直连（约 5 秒），连不上才走跳板机，之后两者轮流试，直到连上（一共约 25 秒，都不通就报连接失败）；每次 Reconnect 都重新先试直连。Mac 窗口标题写着这次走的是 `direct,` 还是 `via the jumphost`。这时 Host 上保留直连的 **Public address**、不要勾选 **Viewers come through a jumphost**（这个选项只影响 Host 的提示，经跳板机的连接照样能连上）；路由器照常把 UDP 端口转发给 Host，跳板机按上面配置。只能经跳板机时，把跳板机的地址和端口填在 Host address / UDP port、跳板机一栏留空（像 1.3.0 那样）；Host 设置了经跳板机时，profile 里的地址就是跳板机，都留空即可。
-5. iPhone：在 Host 窗口点 **Copy Link**，把链接里的"Host 地址:47801"换成"跳板机地址:webPort"。
+**直连和跳板机都设置（1.4.0 起）**：被控端既能直连、又连着跳板机时（例如在家直连，外面的网络不通时再经跳板机），被控端上保留直连的 **Public address**，同时设置 NGUU Jump；新的 profile 先写直连地址、再写跳板机。在 Viewer 里这台 Host 的设置中 **Host address** / **UDP port** 填直连地址，**Jumphost** / **Jumphost UDP port**（iPhone App：**Jumphost (optional)**）填跳板机的地址和端口。Viewer 总是先试直连（约 5 秒），连不上才走跳板机，之后两者轮流试，直到连上（一共约 25 秒，都不通就报连接失败）；每次 Reconnect 都重新先试直连。Mac 窗口标题写着这次走的是 `direct,` 还是 `via the jumphost`。
 
-`"target"` 最好填 IP 地址（NGUU Jump 不解析 `.local` 名称）。修改配置后重新启动 NGUU Jump；重启会断开正在使用的 iPhone 网页（点 Retry 重连），Mac Viewer 的连接不受影响。开机自动运行的 systemd 模板带 `--keep-trying`：配置有误或端口被占用时每 10 秒重试，改好配置文件即可。
+被控端每 20 秒发一次保活，路由器的 NAT 映射因此一直有效；它的地址变了会自动重新登记。重启跳板机时，正在进行的会话几乎不受影响（被控端发来的数据会得到跳板机的回复，它马上重新登记）；空闲的被控端在下一次保活（20 秒内）时重新登记。跳板机有多个地址时，在配置里加 `"listen": "<地址>"`。被控端用和 Viewer 一样的地址连接跳板机：两者在同一个局域网、这个地址是路由器的公网地址时，路由器要支持 NAT 回环（hairpin），否则被控端显示 “no answer from the jump”，这时把跳板机放在被控端的网络以外（例如云服务器）。跳板机的日志会记下每台被控端的连接（`host connected from …`）、密钥不对（`wrong key`）和新的 Viewer（`new viewer`）；被控端窗口里经跳板机连接的 Viewer 的来源地址显示为跳板机的地址。
 
-跳板机的日志会记下每个新的来源（`new sender`）和每个网页会话，可以用来确认 Viewer 是否到达了跳板机；Host 窗口里 Viewer 的来源地址会显示为跳板机的地址。
+**从 1.8.0 或更早的版本升级**：以前是跳板机去连被控端（配置里的 `"forwards"`、`"target"`），1.9.0 起旧的 `nguu-jump.json` 不再接受：把它移开，再给每台被控端 `--add-host`（用 `--port` 指定原来的 `vpnPort`，Viewer 就不用改地址），换上新的 `nguu-jump.service`（拷过去后 `sudo systemctl daemon-reload && sudo systemctl restart nguu-jump`）。被控端更新到 1.9.0 后，原来勾选了 **Viewers come through a jumphost** 的，Public address 会自动变成 NGUU Jump 的地址，只需填 Key 并 Save。
 
 ## 12. Host 窗口各区说明
 
@@ -258,7 +263,7 @@ NGUU Host 也有 Windows 10 / 11 版，用法和 Mac 版一样：同样的内置
 |---|---|
 | Setup guide | 设置步骤和当前状态（见第 2 节） |
 | Status | VPN 状态（网卡、端口、Viewer 数量、警告）、屏幕录制、远程输入、iPhone 链接 |
-| Network | 网卡、端口、公网地址（见第 3 节） |
+| Network | 网卡、端口、公网地址（见第 3 节）；NGUU Jump 的地址、密钥和连接状态（见第 11 节） |
 | Session | 当前连接的 Viewer、来源、时长、视频统计，剪贴板和文件传输的状态（Transfers），以及开着几个终端（Terminal） |
 | Viewers | 每个 Viewer 的最近握手、来源地址、流量；**被拒绝的握手**及原因；Add / Remove Viewer |
 | Log | 最近的日志（完整日志在 `~/Library/Logs/NGUU/host.log`） |
@@ -475,8 +480,8 @@ Give each controlling Mac its own profile. **Remove Viewer…** stops a profile 
      address only, without a `:port`. Leave it empty to use the profile's.
    - **UDP port:** the router's outside port, 51821 by default (if the router maps another outside port, that
      one; step 6 of the host's Setup guide shows it). Leave it empty to use the profile's.
-   - **Name** (1.4.0 and later, optional): the host's name; **Jumphost** and **Jumphost UDP port** (optional): a
-     jumphost, when NGUU Jump can reach it too (see section 11).
+   - **Name** (1.4.0 and later, optional): the host's name; **Jumphost** and **Jumphost UDP port** (optional): the
+     NGUU Jump the host is connected to, when it can also be reached that way (see section 11).
 4. Click **Connect**. Next comes **Choose a PIN** (1.3.0 and later): type a 4-digit PIN of your choice twice; if
    this Mac can use Touch ID, you can tick **Also unlock with Touch ID**. Then click **Save**. Once connected, step 6
    in the host's Setup guide turns ✓ (with the viewer's name and where it connected from), the steps fold away and
@@ -769,7 +774,7 @@ or later).
    the Mac viewer: two devices using the same profile at once push each other off. Send it privately, for example
    by AirDrop, or copy it on a Mac signed in to the same Apple ID and paste it on the iPhone (Universal Clipboard).
 3. **Connect:** open NGUU and, on **Add a Host**, tap **Paste**. The address and port are filled in from the
-   profile; when a jumphost can reach the host too, enter its address and port under **Jumphost (optional)** (the
+   profile; when the host is also connected to a jumphost (NGUU Jump), enter its address and port under **Jumphost (optional)** (the
    direct address is always tried first). **Name** gives the host a name. Then tap **Connect**, and the first time,
    on **Choose a PIN**, type a 4-digit PIN twice (you can turn on **Also unlock with Face ID**). The hosts are saved
    encrypted on this iPhone, their keys only in this device's Keychain: never in iCloud, and not restored onto
@@ -844,75 +849,73 @@ or later).
 only on that adapter's address, so the iPhone must be on that adapter's network. With **All interfaces**, the
 iPhone can also reach it through its own VPN (for example, Tailscale).
 
-## 11. A jumphost (NGUU Jump, 0.8.0 and later)
+## 11. A jumphost (NGUU Jump, 0.8.0 and later; from 1.9.0 the host connects to it)
 
-When a host can't be reached from outside directly (no public address, no port forward to it on its router, or a
-network without internet access), run NGUU Jump on a machine the viewers can reach and that can reach the host
-itself, and it forwards for them. The host never connects to the jumphost; the jumphost only has to reach it (on the
-same LAN, for example).
+When the host can't be reached from the internet (no public address, no port forward possible on its router, or a
+network that lets nothing in), run NGUU Jump on a Linux machine both the host and its viewers can reach (a cloud
+server with a public IP, say, or a home server with a port forward). **The host connects to the jump** and keeps that
+connection open; viewers connect to the same address on the jump, which passes their VPN packets to the host and the
+host's back. The host only needs internet access: no public IP, no port forward.
 
-- NGUU Jump runs on 64-bit Linux (x86-64 or ARM64, e.g. a Raspberry Pi with a 64-bit OS; the
-  `NGUU-Jump-<version>-Linux-x64.tar.gz` / `-Linux-arm64.tar.gz` archives on the release page). It needs no
-  installation and is set up with one config file. It doesn't share its own screen. The macOS and Windows versions
-  were retired in 1.7.0 (the last was 1.6.0): one already running keeps working but gets no more updates. Moving to
-  Linux, copy `nguu-jump.json` over, but change `"listen"` (if set) to the new machine's address and any `"target"`
-  given as a `.local` name or a computer name only Windows knows to an IP address (they don't resolve on Linux), then run `--check`. Remove the
-  old machine's startup entry: on macOS, `launchctl unload ~/Library/LaunchAgents/com.nguu.jump.plist`, then delete
-  that file; on Windows, run `uninstall-task.cmd` from the 1.6.0 archive as administrator. Point the router's
-  `vpnPort` forward at the new machine (step 3 below); if the jumphost's address changes, change each host's **Public
-  address** and the jumphost in each viewer too (step 4).
-- The Mac viewer's connection (the built-in VPN) is **relayed as it is**: the encryption runs end to end between
-  viewer and host, and the jumphost holds no keys. It can't see or change the screen, keys or passwords.
-- The iPhone/iPad page can go through it too (optional): the jumphost forwards the page and sends its video
-  through one of its own UDP ports. The page is plain HTTP plus the token, without the VPN, as without a jumphost,
-  and on this path the jumphost sees the token, so use only a jumphost and networks you trust. By default only
-  private networks and the jumphost itself may open it (and Tailscale when the jumphost is on it; see
-  `webAllowFrom`).
+```
+NGUU Host ──connects, keeps it open──> jump's UDP port (one per host) <──VPN (end to end)── NGUU Viewer / iPhone app
+```
+
+- NGUU Jump ships for 64-bit Linux only (from 1.7.0; the `NGUU-Jump-<version>-Linux-<x64|arm64>.tar.gz` archives on
+  the release page), run at startup by systemd (247 or later). The hosts need NGUU Host 1.9.0 or later (Mac or
+  Windows).
+- The VPN is encrypted end to end between viewer and host; the jump holds no WireGuard keys and can't see or change
+  the screen, keys or passwords.
+- Each host has its own UDP port and **key** (`nj1-…`) on the jump. The key only lets that host register on its
+  port, so nobody else can take it; it has nothing to do with the VPN's keys.
+- Only the built-in VPN goes through the jump (Mac viewer, iPhone app). From 1.9.0 the iPhone/iPad Safari page no
+  longer does: use the iPhone app.
 
 Setup:
 
-1. Unpack the archive for the jumphost's architecture (x64: ordinary PCs and servers; arm64: e.g. a Raspberry Pi
-   with a 64-bit OS) into a folder on it (`nguu-jump.service` uses `/opt/nguu-jump`:
-   `sudo mkdir -p /opt/nguu-jump && sudo tar -xzf NGUU-Jump-<version>-Linux-<x64 or arm64>.tar.gz -C /opt/nguu-jump --strip-components=1`),
-   then `cd /opt/nguu-jump && sudo cp nguu-jump.example.json nguu-jump.json` and edit `nguu-jump.json` (e.g.
-   `sudo nano nguu-jump.json`). Add one entry per host: `"target"` is the
-   address the jumphost reaches it at (its LAN IP), and `"vpnPort"` a UDP port on the jumphost for it (a
-   different one for each). For the iPhone page, add `"webPort"` (TCP) and `"mediaPort"` (UDP).
-2. `./nguu-jump --check` checks the config, shows each forward and tries each host's web port. Then run
-   `./nguu-jump`. To run it at startup, use the systemd template `nguu-jump.service` in the archive; README.txt there
-   has the steps.
-3. If the Mac viewer comes from the internet, forward each `vpnPort` (UDP) to the jumphost on its network's
-   router. With a firewall on the jumphost itself (ufw, firewalld, …), allow those ports there too (e.g.
-   `sudo ufw allow 51831/udp`; for the iPhone page also `webPort` (TCP) and `mediaPort` (UDP)). The iPhone page's ports (`webPort`, `mediaPort`) normally stay off the internet: by default only private
-   networks (and Tailscale) and the jumphost itself may open the page. On a jumphost with several addresses, set
-   `"listen"` in the config to the one viewers connect to.
-4. On each host's NGUU Host: under **Network**, pick the interface the jumphost reaches (or All), set **Public
-   address** to "jumphost address:vpnPort" (e.g. `203.0.113.7:51831`), tick **Viewers come through a jumphost
-   (NGUU Jump)** (so the host doesn't call that address a stale public IP, and the setup guide doesn't ask for a
-   port forward on this host's router), save, then **Add Viewer…**: new profiles
-   point at the jumphost. Viewers you already set up keep their profile; enter the jumphost in that host's settings
-   in the viewer (see below).
-   **Both direct and through the jumphost (1.4.0 and later):** when the host can be reached directly and through the
-   jumphost (directly at home, say, and through the jumphost when that doesn't work), enter the direct address in
-   that host's **Host address** / **UDP port** in the viewer, and the jumphost's address and the `vpnPort` it gives
-   this host in **Jumphost** / **Jumphost UDP port** (iPhone app: **Jumphost (optional)**). The viewer always tries
-   the direct address first (about 5 seconds), then the jumphost, then the two by turns until one answers (about 25
-   seconds in all, then it reports the failure); each Reconnect starts with the direct one again. The Mac window's title says whether it went `direct,` or `via the
-   jumphost`. Then keep the direct **Public address** on the host and leave **Viewers come through a jumphost**
-   unticked (that setting only changes the host's hints; connections through the jumphost work either way); the
-   router forwards the UDP port to the host as usual, and the jumphost is set up as above. Reachable only through the
-   jumphost: enter the jumphost's address and port in Host address / UDP port and leave the jumphost empty (as in
-   1.3.0); when the host is set up for a jumphost, the profile's address is the jumphost, so leave them all empty.
-5. iPhone: **Copy Link** in the host's window, and replace "host address:47801" in the link with "jumphost
-   address:webPort".
+1. Unpack the archive for the machine's architecture (x64: ordinary PCs and servers; arm64: e.g. a Raspberry Pi with
+   a 64-bit OS) into `/opt/nguu-jump`: `sudo mkdir -p /opt/nguu-jump && sudo tar -xzf
+   NGUU-Jump-<version>-Linux-<x64 or arm64>.tar.gz -C /opt/nguu-jump --strip-components=1`.
+2. Add each host once: `sudo /opt/nguu-jump/nguu-jump --add-host "Mac mini"`. It picks a free UDP port from 51831 (or
+   `--port`), makes the host's key, writes `/opt/nguu-jump/nguu-jump.json` (a new file is readable by root only), and
+   prints the **Address** (`<this machine's address>:51831`) and **Key** to enter on the host. `--show-key "Mac mini"`
+   prints them again.
+3. Make each host's port (UDP) reachable from the internet: the machine's firewall (e.g. `sudo ufw allow 51831/udp`),
+   a cloud server's security group, and its router's port forward if it's behind one.
+4. Run it at startup: `sudo cp /opt/nguu-jump/nguu-jump.service /etc/systemd/system/ && sudo systemctl enable --now
+   nguu-jump`. After adding a host or changing the config: `sudo systemctl restart nguu-jump`; logs: `journalctl -u
+   nguu-jump -f`.
+5. In each host's NGUU Host window, enter the Address (with the jump's public IP or name) under **NGUU Jump** and the
+   key under **Jump key**, then click **Save**. Within seconds the line below says **Connected to …**, the setup
+   guide's step 3 says "viewers connect through NGUU Jump", and step 5 (router) isn't needed. The Windows host's
+   window has the same; from the command line: `--set-network --vpn-jump <address:port> --vpn-jump-key <key>`.
+6. **Add Viewer…**: with no **Public address** of its own on the host, new profiles name only the jump: the viewer
+   just pastes the profile. Viewers already set up keep their profile: change that host's **Host address** / **UDP
+   port** to the jump's address and port.
 
-Give `"target"` as an IP address (NGUU Jump doesn't resolve `.local` names). After changing the config, restart
-NGUU Jump; a restart ends an iPhone page session (Retry starts a new one), while the Mac viewer's connection carries
-on. The systemd template runs it with `--keep-trying`: a config mistake or a port in use is tried again every 10 s,
-so fixing the file is enough.
+**Both direct and through the jump (1.4.0 and later):** when the host can be reached directly and is connected to the
+jump too (directly at home, say, and through the jump from networks where that doesn't work), keep its direct
+**Public address** and set NGUU Jump as well; new profiles name the direct address first, then the jump. In the
+viewer, enter the direct address in that host's **Host address** / **UDP port**, and the jump's address and port in
+**Jumphost** / **Jumphost UDP port** (iPhone app: **Jumphost (optional)**). The viewer always tries the direct address
+first (about 5 seconds), then the jump, then the two by turns until one answers (about 25 seconds in all, then it
+reports the failure); every Reconnect starts with the direct one again. The Mac window's title says `direct,` or `via
+the jumphost`.
 
-The jumphost's log notes each new sender (`new sender`) and each page session, which shows whether a viewer
-reached it. The host's window shows the jumphost's address as the viewer's source.
+The host sends a keepalive every 20 s, which keeps its router's NAT mapping open, and registers again by itself when
+its address changes. When the jump restarts, running sessions barely notice (the host's data gets an answer from the
+jump, so it registers again at once); an idle host registers again at its next keepalive (within 20 s). On a jump with several addresses, add `"listen": "<address>"` to its config. The jump's log
+notes each host connecting (`host connected from …`), wrong keys (`wrong key`) and new viewers (`new viewer`); the
+host's window shows the jump's address as the source of viewers that come through it. A host connects to the jump at
+the address its viewers use: with both on one LAN and that address the router's public one, the router must support
+NAT loopback (hairpin), or the host says "no answer from the jump"; put the jump outside the host's network then (a
+cloud server, say).
+
+**Upgrading from 1.8.0 or earlier:** before, the jump connected to the hosts (`"forwards"`, `"target"` in its config);
+from 1.9.0 an old `nguu-jump.json` is refused. Move it aside, `--add-host` each host (give `--port` the old `vpnPort`,
+and viewers keep their address), and install the new `nguu-jump.service` (copy it, then `sudo systemctl
+daemon-reload && sudo systemctl restart nguu-jump`). On a host updated to 1.9.0 that had
+**Viewers come through a jumphost** ticked, that address becomes its NGUU Jump: enter the key and Save.
 
 ## 12. The host window
 
@@ -920,7 +923,7 @@ reached it. The host's window shows the jumphost's address as the viewer's sourc
 |---|---|
 | Setup guide | The setup steps and their state (section 2) |
 | Status | VPN state (adapter, port, number of viewers, warnings), Screen Recording, remote input, the iPhone link |
-| Network | Adapter, port and public address (section 3) |
+| Network | Adapter, port and public address (section 3); NGUU Jump's address, key and connection (section 11) |
 | Session | The connected viewer, where it connects from, for how long, the video stats, clipboard and file transfer (Transfers), and how many terminals are open (Terminal) |
 | Viewers | Each viewer's last handshake, address and traffic; **refused handshakes** and why; Add and Remove Viewer |
 | Log | Recent log lines (the full log is `~/Library/Logs/NGUU/host.log`) |
