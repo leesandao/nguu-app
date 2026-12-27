@@ -178,11 +178,11 @@ Host 自己无法确认端口转发是否生效：等第一个 Viewer 从互联�
 
 ## 9. Windows 电脑作为被控端（NGUU Host for Windows，0.6.0 起）
 
-NGUU Host 也有 Windows 10 / 11 版，用法和 Mac 版一样：同样的内置 VPN、profile、端口，Mac 上的 NGUU Viewer 和 iPhone 网页版都能连接，剪贴板和文件传输也一样。
+NGUU Host 也有 Windows 10 / 11 版，用法和 Mac 版一样：同样的内置 VPN、profile、端口，Mac 上的 NGUU Viewer、iPhone / iPad 上的 NGUU App 和 iPhone 网页版都能连接，剪贴板和文件传输也一样。
 
 1. 从 Release 页面下载 `NGUU-Host-<版本>-Windows-x64.exe`（Windows on ARM 的电脑可以用 `-arm64.exe`），双击打开，按提示安装。它安装在当前用户的目录里，不需要管理员密码；只有添加防火墙规则时 Windows 会弹一次"是否允许更改"，请点**是**。Windows 可能提示"已保护你的电脑"（程序没有签名），点**更多信息 › 仍要运行**。
 2. 安装后它会在登录时自动启动，任务栏右下角有图标。双击图标（或右键 › Open NGUU Host）会在浏览器里打开它的窗口。窗口只能从这台电脑打开，地址里带一个每次启动都会更换的密钥。
-3. 窗口里的内容和 Mac 版对应：顶部是设置向导；Network 选路由器转发到的网卡（例如"以太网"）和 UDP 端口，点 **Apply**；在 Public address 选择检测到的公网地址（或填写 DDNS），点 **Save**；然后 **Add Viewer…**，把 profile 粘贴到 Mac 上的 NGUU Viewer。路由器端口转发同第 4 节。
+3. 窗口里的内容和 Mac 版对应：顶部是设置向导；Network 选路由器转发到的网卡（例如"以太网"）和 UDP 端口，点 **Apply**；在 Public address 选择检测到的公网地址（或填写 DDNS），点 **Save**；然后 **Add Viewer…**，把 profile 粘贴到 Mac 上的 NGUU Viewer，或者 iPhone / iPad 上的 NGUU App。路由器端口转发同第 4 节。
 4. 键盘：Mac 的 ⌘ 默认当作 Ctrl（⌘C 复制、⌘V 粘贴），⌥ 当作 Alt。想把 ⌘ 当作 Windows 键，在窗口的 **This PC** 里改；有多个显示器时也在那里选择传哪一个。
 5. 收到的文件保存在 Windows 的"下载"文件夹，会被标记为"来自网络"（Office 会用受保护的视图打开）。Windows 不允许的字符（`\ : * ? " < > |`）会换成 `_`。
 6. 更新：打开新版本的 exe 并确认即可，设置、profile 和"登录时启动"的选择都会保留。可以通过 NGUU 远程更新（把 exe 拖到 Viewer 画面上传到 PC 的"下载"文件夹再打开；上传的文件带有"来自网络"标记，Windows 可能提示"已保护你的电脑"，点**更多信息 › 仍要运行**）：NGUU Host 重启时连接会断开几秒，之后重新连接即可；更新不会弹出管理员确认。如果首次安装时没有添加防火墙规则，更新完成后会询问是否现在添加——远程操作时请点**否**（管理员确认会出现在远程看不到的安全桌面上）。需要 64 位的 Windows 10 或 11。
@@ -199,7 +199,7 @@ NGUU Host 也有 Windows 10 / 11 版，用法和 Mac 版一样：同样的内置
 
 有两种方式：**NGUU Viewer for iPhone**（App，0.9.0 起，推荐）和**网页版**（不用装 App）。
 
-**NGUU Viewer for iPhone（App）**：1.8.0 起在 App Store 上（1.0.0 到 1.7.0 只能经 TestFlight 内部测试安装）。和 Mac Viewer 一样通过内置 VPN 连接，在外网（5G、别处的 Wi-Fi）也能安全使用，不需要 iPhone 和被控端在同一个网络。适用于 iPhone 和 iPad（iOS 17 或以后）。
+**NGUU Viewer for iPhone（App）**：1.9.0 起在 App Store 上（1.0.0 到 1.8.0 只能经 TestFlight 内部测试安装）。和 Mac Viewer 一样通过内置 VPN 连接，在外网（5G、别处的 Wi-Fi）也能安全使用，不需要 iPhone 和被控端在同一个网络。适用于 iPhone 和 iPad（iOS 17 或以后）。
 1. **安装**：在 iPhone 或 iPad 上打开 [App Store 里的 NGUU](https://apps.apple.com/app/id6843910880)，点"获取"。新版本由 App Store 更新。以前经 TestFlight 装过的，直接从 App Store 安装就会替换掉 TestFlight 版，App 里保存的 Host 和 PIN 都保留。
 2. **Profile**：在 Host 窗口点 **Add Viewer…**，为这台 iPhone 单独生成一个 profile。不要和 Mac Viewer 共用同一个 profile：两台设备同时用同一个会互相顶掉。私下传到 iPhone，例如 AirDrop，或在登录同一 Apple ID 的 Mac 上拷贝、在 iPhone 上粘贴（通用剪贴板）。
 3. **连接**：打开 NGUU，在 **Add a Host** 页面点 **Paste**（粘贴）。地址和端口会按 profile 自动填好；这台 Host 也连着跳板机时，在 **Jumphost (optional)** 里填跳板机的地址和端口（直连总是先试）。可以在 **Name** 里起个名字。然后点 **Connect**，第一次再在 **Choose a PIN** 页面输入两次 4 位 PIN（可以打开 **Also unlock with Face ID**）。保存的 Host 加密存在这台 iPhone 上，密钥只在这台设备的钥匙串里，不会进 iCloud，也不会随备份恢复到别的设备。打开 App 先显示 **NGUU is locked**：自动请求面容 ID，或者在数字键盘上输入 PIN，解锁后才连接；App 在后台满 15 分钟后回来，也要重新解锁（1.6.0 之前是 1 分钟；在后台时，App 切换器里显示的是锁的图标，不是远端画面）。1.4.0 起可以保存多台 Host：只有一台时解锁后直接连接，多台时显示 **Hosts** 列表，点一台连接（一次连一台），点 ⓘ 改它的设置，点 **+** 添加。正在连接时，或断开后（工具栏最右边的 ⏻），点 **Hosts** 回到列表；列表的 **Lock** 区可以开关 **Unlock with Face ID**（先输入 PIN 或用面容 ID）、**Change PIN…**、**Forget Saved Passwords**，**Forget All Saved Hosts** 会删除所有保存的 Host。锁屏卡片里打开 **Remember on this iPhone (unlocks by itself next time)** 可以记住远端 Mac 的密码，以后锁屏时 App 在前台就自动用它解锁，没能解锁时才显示密码框；你自己在 App 里锁上时不会自动解锁（切到别的 App 再回来也一样），点 **Unlock** 才用保存的密码。PIN 的规则（输错 5 次后等待、10 次清除，**Forgot PIN?**）和 Mac 一样，见第 6 节。1.3.0 之前保存的连接：第一次打开时点 **Keep It**（用面容 ID 或 iPhone 密码确认）或 **Set Up Again**。
@@ -716,7 +716,8 @@ in front, ⌘N opens another one.
 ## 9. A Windows PC as the host (NGUU Host for Windows, 0.6.0 and later)
 
 NGUU Host also comes for Windows 10 and 11 and works like the Mac host: the same built-in VPN, profiles and ports,
-NGUU Viewer on the Mac and the iPhone page connect to it, and clipboard sync and file transfer work the same.
+NGUU Viewer on the Mac, the NGUU app on iPhone and iPad, and the iPhone page connect to it, and clipboard sync and
+file transfer work the same.
 
 1. Download `NGUU-Host-<version>-Windows-x64.exe` from the release page (`-arm64.exe` for Windows on ARM PCs),
    open it and follow the prompts. It installs for the current user, without an administrator password; Windows
@@ -728,7 +729,7 @@ NGUU Viewer on the Mac and the iPhone page connect to it, and clipboard sync and
 3. The window has the Mac host's parts: the setup guide at the top; under Network choose the adapter your router
    forwards to (for example "Ethernet") and the UDP port, and click **Apply**; under Public address choose the
    detected address (or type a DDNS name) and click **Save**; then **Add Viewer…** and paste the profile into NGUU
-   Viewer on the Mac. The router's port forward is as in section 4.
+   Viewer on the Mac or the NGUU app on iPhone and iPad. The router's port forward is as in section 4.
 4. Keyboard: the Mac's ⌘ acts as Ctrl by default (⌘C copies, ⌘V pastes), ⌥ as Alt. To make ⌘ the Windows key,
    change it under **This PC** in the window; with several monitors, choose the one to show there too.
 5. Received files are saved in Windows' Downloads folder, marked as coming from the internet (Office opens them in
@@ -762,7 +763,7 @@ NGUU Viewer on the Mac and the iPhone page connect to it, and clipboard sync and
 There are two ways: **NGUU Viewer for iPhone** (an app, 0.9.0 and later; recommended) and the **web page** (no app
 to install).
 
-**NGUU Viewer for iPhone (the app):** on the App Store from 1.8.0 (1.0.0 to 1.7.0 were installed only through
+**NGUU Viewer for iPhone (the app):** on the App Store from 1.9.0 (1.0.0 to 1.8.0 were installed only through
 TestFlight's internal testing). It connects
 through the built-in VPN, like the Mac viewer, so it's safe from
 any network (5G, Wi-Fi elsewhere); the iPhone doesn't need to be on the host's network. For iPhone and iPad (iOS 17
